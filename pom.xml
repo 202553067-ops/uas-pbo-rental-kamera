@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>com.rala</groupId>
+  <groupId>com.arman</groupId>
   <artifactId>uas-pbo-rental-kamera</artifactId>
   <version>1.0</version>
   <packaging>jar</packaging>
@@ -36,7 +36,7 @@
         <configuration>
           <archive>
             <manifest>
-              <mainClass>com.rala.rentalkamera.Main</mainClass>
+              <mainClass>com.arman.rentalkamera.Main</mainClass>
             </manifest>
           </archive>
         </configuration>
