@@ -112,6 +112,11 @@ public final class Tema {
         return l;
     }
 
+    /** Format rupiah dengan titik sebagai pemisah ribuan, dipakai semua form. */
+    public static String rupiah(double nilai) {
+        return String.format("Rp%,.0f", nilai).replace(',', '.');
+    }
+
     public static void info(Component induk, String pesan) {
         JOptionPane.showMessageDialog(induk, pesan, "SIRentKam", JOptionPane.INFORMATION_MESSAGE);
     }

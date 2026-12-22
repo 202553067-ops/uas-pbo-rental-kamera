@@ -21,6 +21,8 @@ import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -79,6 +81,12 @@ public class FormPenyewa extends JPanel {
 
         aturFieldJenis();
         muatSemua();
+        addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentShown(ComponentEvent e) {
+                muatSemua();
+            }
+        });
     }
 
     private JPanel buatPanelCari() {

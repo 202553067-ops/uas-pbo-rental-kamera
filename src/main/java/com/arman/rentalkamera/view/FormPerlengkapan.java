@@ -21,6 +21,8 @@ import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -79,6 +81,12 @@ public class FormPerlengkapan extends JPanel {
 
         aturFieldJenis();
         muatSemua();
+        addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentShown(ComponentEvent e) {
+                muatSemua();
+            }
+        });
     }
 
     private JPanel buatPanelCari() {
@@ -212,17 +220,13 @@ public class FormPerlengkapan extends JPanel {
                     p.getJenis(),
                     p.getNama(),
                     p.getStok(),
-                    rupiah(p.getHargaSewaPerHari()),
+                    Tema.rupiah(p.getHargaSewaPerHari()),
                     p.getInfoKhusus(),
-                    rupiah(p.hitungDenda(1, 1)),
-                    rupiah(p.getBiayaAsuransiPerHari())
+                    Tema.rupiah(p.hitungDenda(1, 1)),
+                    Tema.rupiah(p.getBiayaAsuransiPerHari())
             });
         }
         lblJumlah.setText(data.size() + " perlengkapan");
-    }
-
-    private static String rupiah(double nilai) {
-        return String.format("Rp%,.0f", nilai).replace(',', '.');
     }
 
     private void isiFormDariBaris() {

@@ -34,7 +34,7 @@ public class MenuUtama extends JFrame {
 
         isi.add(new FormPenyewa(), "penyewa");
         isi.add(new FormPerlengkapan(), "perlengkapan");
-        isi.add(buatPlaceholder("Transaksi Penyewaan", "Dikerjakan pada Hari 4"), "transaksi");
+        isi.add(new FormTransaksi(petugas), "transaksi");
         isi.add(buatPlaceholder("Laporan", "Dikerjakan pada Hari 5"), "laporan");
         getContentPane().add(isi, BorderLayout.CENTER);
         kartu.show(isi, "penyewa");
