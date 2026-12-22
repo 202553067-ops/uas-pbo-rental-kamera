@@ -6,14 +6,11 @@ import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.SwingConstants;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Component;
 import java.awt.Dimension;
-import java.awt.GridBagLayout;
 
 /** Menu utama: header lensa, sidebar navigasi, dan area isi berganti-ganti (CardLayout). */
 public class MenuUtama extends JFrame {
@@ -35,7 +32,7 @@ public class MenuUtama extends JFrame {
         isi.add(new FormPenyewa(), "penyewa");
         isi.add(new FormPerlengkapan(), "perlengkapan");
         isi.add(new FormTransaksi(petugas), "transaksi");
-        isi.add(buatPlaceholder("Laporan", "Dikerjakan pada Hari 5"), "laporan");
+        isi.add(new FormLaporan(), "laporan");
         getContentPane().add(isi, BorderLayout.CENTER);
         kartu.show(isi, "penyewa");
     }
@@ -75,13 +72,5 @@ public class MenuUtama extends JFrame {
         t.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
         t.addActionListener(e -> kartu.show(isi, namaKartu));
         return t;
-    }
-
-    private JPanel buatPlaceholder(String judul, String keterangan) {
-        JPanel p = new JPanel(new GridBagLayout());
-        p.add(new JLabel("<html><div style='text-align:center'>"
-                + "<span style='font-size:22px;color:#7F0000'><b>" + judul + "</b></span>"
-                + "<br><br>" + keterangan + "</div></html>", SwingConstants.CENTER));
-        return p;
     }
 }
