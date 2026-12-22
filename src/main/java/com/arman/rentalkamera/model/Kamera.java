@@ -38,4 +38,9 @@ public class Kamera extends Perlengkapan {
     public String getJenis() {
         return "KAMERA";
     }
+
+    @Override
+    public String getInfoKhusus() {
+        return merek;
+    }
 }

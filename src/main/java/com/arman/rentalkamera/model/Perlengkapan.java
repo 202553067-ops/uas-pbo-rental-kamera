@@ -21,9 +21,13 @@ public abstract class Perlengkapan {
         return kode;
     }
 
+    /** Menolak kode kosong atau lebih panjang dari kolom database. */
     public void setKode(String kode) {
         if (kode == null || kode.trim().isEmpty()) {
             throw new IllegalArgumentException("Kode tidak boleh kosong");
+        }
+        if (kode.trim().length() > 10) {
+            throw new IllegalArgumentException("Kode maksimal 10 karakter");
         }
         this.kode = kode.trim();
     }
@@ -71,6 +75,19 @@ public abstract class Perlengkapan {
 
     /** Kode jenis untuk kolom "jenis" di database. */
     public abstract String getJenis();
+
+    /** Info ciri khas subclass untuk ditampilkan di tabel. */
+    public abstract String getInfoKhusus();
+
+    /** Merek; hanya bernilai untuk Kamera (di-override), selain itu null. */
+    public String getMerek() {
+        return null;
+    }
+
+    /** Jenis aksesori; hanya bernilai untuk Aksesori (di-override), selain itu null. */
+    public String getJenisAksesori() {
+        return null;
+    }
 
     @Override
     public String toString() {

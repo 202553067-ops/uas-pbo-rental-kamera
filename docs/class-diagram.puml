@@ -28,12 +28,17 @@ abstract class Perlengkapan {
   {abstract} +hitungDenda(hari, jumlah) : double
   {abstract} +getBiayaAsuransiPerHari() : double
   {abstract} +getJenis() : String
+  {abstract} +getInfoKhusus() : String
+  +getMerek()
+  +getJenisAksesori()
 }
 class Kamera {
   -merek : String
+  +getInfoKhusus()
 }
 class Aksesori {
   -jenisAksesori : String
+  +getInfoKhusus()
 }
 class Petugas {
   -id : int
