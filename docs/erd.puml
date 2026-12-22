@@ -1,0 +1,51 @@
+@startuml
+hide circle
+entity penyewa {
+  * id_penyewa : INT <<PK>>
+  --
+  jenis : ENUM
+  nama : VARCHAR(100)
+  no_hp : VARCHAR(15) <<UQ>>
+  nim : VARCHAR(20) <<UQ>>
+  prodi : VARCHAR(50)
+  alamat : VARCHAR(150)
+}
+entity petugas {
+  * id_petugas : INT <<PK>>
+  --
+  username : VARCHAR(30) <<UQ>>
+  password : VARCHAR(100)
+  nama : VARCHAR(100)
+}
+entity perlengkapan {
+  * kode : VARCHAR(10) <<PK>>
+  --
+  jenis : ENUM
+  nama : VARCHAR(100)
+  stok : INT
+  harga_sewa_per_hari : DECIMAL(12,2)
+  merek : VARCHAR(50)
+  jenis_aksesori : VARCHAR(50)
+}
+entity penyewaan {
+  * no_penyewaan : VARCHAR(20) <<PK>>
+  --
+  tanggal : DATE
+  id_penyewa : INT <<FK>>
+  id_petugas : INT <<FK>>
+  status : ENUM
+}
+entity detail_penyewaan {
+  * id_detail : INT <<PK>>
+  --
+  no_penyewaan : VARCHAR(20) <<FK>>
+  kode_perlengkapan : VARCHAR(10) <<FK>>
+  jumlah : INT
+  tgl_kembali : DATE
+  denda : DECIMAL(12,2)
+}
+penyewa ||--o{ penyewaan
+petugas ||--o{ penyewaan
+penyewaan ||--|{ detail_penyewaan
+perlengkapan ||--o{ detail_penyewaan
+@enduml

@@ -61,4 +61,9 @@ public class Mahasiswa extends Penyewa {
     public String getJenis() {
         return "MAHASISWA";
     }
+
+    @Override
+    public String getInfoKhusus() {
+        return nim + " / " + prodi;
+    }
 }

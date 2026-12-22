@@ -1,0 +1,69 @@
+@startuml
+abstract class Penyewa {
+  -id : int
+  -nama : String
+  -noHp : String
+  {abstract} +getBatasSewa() : int
+  {abstract} +getLamaSewa() : int
+  {abstract} +getDiskon() : double
+  {abstract} +getJenisJaminan() : String
+  {abstract} +getJenis() : String
+  {abstract} +getInfoKhusus() : String
+  +getNim()
+  +getProdi()
+  +getAlamat()
+}
+class Mahasiswa {
+  -nim : String
+  -prodi : String
+}
+class Umum {
+  -alamat : String
+}
+abstract class Perlengkapan {
+  -kode : String
+  -nama : String
+  -stok : int
+  -hargaSewaPerHari : double
+  {abstract} +hitungDenda(hari, jumlah) : double
+  {abstract} +getBiayaAsuransiPerHari() : double
+  {abstract} +getJenis() : String
+}
+class Kamera {
+  -merek : String
+}
+class Aksesori {
+  -jenisAksesori : String
+}
+class Petugas {
+  -id : int
+  -username : String
+  -password : String
+  -nama : String
+}
+class Penyewaan {
+  -no : String
+  -tanggal : LocalDate
+  -status : String
+  +tambahDetail(d)
+  +getTotalItem() : int
+  +getTotalSewa() : double
+  +getTotalDenda(hari) : double
+}
+class DetailPenyewaan {
+  -jumlah : int
+  -tglKembali : LocalDate
+  -denda : double
+  +hitungSubtotal(lama) : double
+  +hitungSubtotal(lama, diskon) : double
+  +hitungDenda(hariTerlambat) : double
+}
+Penyewa <|-- Mahasiswa
+Penyewa <|-- Umum
+Perlengkapan <|-- Kamera
+Perlengkapan <|-- Aksesori
+Penyewaan "*" o-- "1" Penyewa
+Petugas "1" -- "*" Penyewaan
+Penyewaan "1" *-- "1..*" DetailPenyewaan
+DetailPenyewaan "*" --> "1" Perlengkapan
+@enduml

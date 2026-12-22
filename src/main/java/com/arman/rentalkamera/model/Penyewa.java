@@ -64,6 +64,24 @@ public abstract class Penyewa {
     /** Kode jenis untuk kolom "jenis" di database. */
     public abstract String getJenis();
 
+        /** NIM; hanya bernilai untuk Mahasiswa (di-override), selain itu null. */
+    public String getNim() {
+        return null;
+    }
+
+    /** Prodi; hanya bernilai untuk Mahasiswa (di-override), selain itu null. */
+    public String getProdi() {
+        return null;
+    }
+
+    /** Alamat; hanya bernilai untuk Umum (di-override), selain itu null. */
+    public String getAlamat() {
+        return null;
+    }
+
+    /** Ringkasan info khusus subclass untuk ditampilkan di tabel. */
+    public abstract String getInfoKhusus();
+
     @Override
     public String toString() {
         return getJenis() + " - " + nama;

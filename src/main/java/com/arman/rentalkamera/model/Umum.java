@@ -48,4 +48,9 @@ public class Umum extends Penyewa {
     public String getJenis() {
         return "UMUM";
     }
+
+    @Override
+    public String getInfoKhusus() {
+        return alamat;
+    }
 }
