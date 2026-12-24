@@ -13,5 +13,13 @@ Aplikasi desktop Java (Swing) + MySQL via JDBC.
 3. Salin `src/main/resources/db.properties.example` menjadi `db.properties`, lalu sesuaikan user/password.
 
 ## Menjalankan
+```
 mvn clean package
 java -jar target/uas-pbo-rental-kamera-1.0.jar
+```
+
+## Akun login (data contoh)
+| Username | Password |
+|---|---|
+| `admin` | `admin123` |
+| `kasir` | `kasir123` |
